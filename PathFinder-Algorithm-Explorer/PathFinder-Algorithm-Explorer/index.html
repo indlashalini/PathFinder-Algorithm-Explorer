@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DAA | Complete Algorithm Explorer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">D</span><span>DAA<small>ALGORITHM EXPLORER</small></span></a>
+    <nav class="topnav">
+      <a href="#overview">Overview</a><a href="#assignment">Main Assignment</a><a href="#library">Algorithm Library</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
+  </header>
+
+  <main>
+    <section class="hero" id="overview">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse"></span> LEARN • EXPERIMENT • UNDERSTAND</div>
+        <h1>Explore algorithms.<br><em>Understand the logic.</em></h1>
+        <p>A hands-on learning space for comparing approaches, testing inputs, and understanding how algorithms solve problems.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#assignment">Explore main assignment <span>→</span></a>
+          <a class="btn secondary" href="#library">Browse all algorithms</a>
+        </div>
+        <div class="hero-stats"><div><b>4</b><span>Approaches compared</span></div><div><b>17+</b><span>Learning modules</span></div><div><b>5</b><span>Algorithm families</span></div></div>
+      </div>
+      <div class="hero-art" aria-label="Abstract algorithm network illustration">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="node n1">A</div><div class="node n2">B</div><div class="node n3">C</div><div class="node n4">D</div><div class="node n5">E</div>
+        <svg viewBox="0 0 420 320" class="network"><path d="M90 82 L210 55 L320 115 L270 245 L105 225 L90 82 M90 82 L270 245 M210 55 L105 225 M210 55 L270 245" /></svg>
+        <div class="art-label">INPUT <span>→</span> PROCESS <span>→</span> OUTPUT</div>
+      </div>
+    </section>
+
+    <section class="section intro-grid">
+      <div><div class="section-kicker">YOUR LEARNING WORKSPACE</div><h2>One place for the whole syllabus.</h2></div>
+      <p>Start with the four-approach assignment, then explore individual topics from your lecture notes. Each module includes a short concept, a working demo where practical, and complexity information.</p>
+    </section>
+
+    <section class="section assignment-section" id="assignment">
+      <div class="section-heading"><div><div class="section-kicker">PART 01 · MAIN ASSIGNMENT</div><h2>Shortest Path Challenge</h2><p>Compare four approaches to find a route between two locations in a weighted graph.</p></div><span class="section-number">01 / 03</span></div>
+      <div class="assignment-layout">
+        <div class="panel input-panel">
+          <div class="panel-title"><span class="step-dot">1</span><div><b>Build your graph</b><small>Enter locations and roads</small></div></div>
+          <label for="places">Locations (comma-separated)</label>
+          <input id="places" value="A, B, C, D, E" />
+          <label for="edges">Roads (one per line: From, To, Distance)</label>
+          <textarea id="edges" rows="6">A, B, 4
+A, C, 2
+C, B, 1
+B, D, 5
+C, D, 8
+D, E, 2
+B, E, 9</textarea>
+          <div class="input-row"><div><label for="start">Start</label><select id="start"><option>A</option></select></div><div><label for="end">Destination</label><select id="end"><option>E</option></select></div></div>
+          <label class="check-line"><input type="checkbox" id="directed" /> Treat roads as directed</label>
+          <div class="button-row"><button class="btn primary full" id="runAll">Compare all four approaches →</button><button class="btn text-btn" id="loadSample">Restore sample</button></div>
+          <p class="hint">Use non-negative distances for Dijkstra. Bellman-Ford can also handle negative edges, but shortest paths are undefined when a reachable negative cycle exists.</p>
+        </div>
+        <div class="panel result-panel">
+          <div class="panel-title"><span class="step-dot">2</span><div><b>Compare the results</b><small>Run the algorithms to see their output</small></div></div>
+          <div class="empty-state" id="emptyState"><div class="empty-icon">⌁</div><b>Your comparison will appear here</b><span>Enter a graph and select “Compare all four approaches”.</span></div>
+          <div id="results" class="results-grid"></div>
+        </div>
+      </div>
+      <div class="algorithm-tabs" id="mainTabs">
+        <button class="tab active" data-main="dijkstra">Dijkstra</button><button class="tab" data-main="bellman">Bellman-Ford</button><button class="tab" data-main="floyd">Floyd-Warshall</button><button class="tab" data-main="brute">Brute Force</button>
+      </div>
+      <div class="panel explanation-panel" id="mainExplanation">
+        <div class="explain-copy"><div class="section-kicker">HOW IT WORKS</div><h3>Dijkstra’s Algorithm</h3><p>Repeatedly selects the unvisited location with the smallest known distance and relaxes its outgoing edges. It is efficient for graphs with non-negative edge weights.</p></div>
+        <div class="explain-meta"><div><small>TIME COMPLEXITY</small><b>O((V + E) log V)</b></div><div><small>SPACE COMPLEXITY</small><b>O(V + E)</b></div></div>
+        <ol class="steps" id="mainSteps"><li>Set the start distance to 0 and all other distances to infinity.</li><li>Choose the unvisited vertex with the smallest tentative distance.</li><li>Update distances to its neighbours if a shorter route is found.</li><li>Repeat until the destination is reached or no reachable vertex remains.</li></ol>
+      </div>
+    </section>
+
+    <section class="section library-section" id="library">
+      <div class="section-heading"><div><div class="section-kicker">PART 02 · COMPLETE ALGORITHM LIBRARY</div><h2>Explore the algorithm families</h2><p>Browse the topics covered in your lecture notes. Select a card to open its explanation and demonstration.</p></div><span class="section-number">02 / 03</span></div>
+      <div class="library-toolbar"><div class="filters" id="filters"><button class="filter active" data-filter="All">All topics</button><button class="filter" data-filter="Brute Force">Brute Force</button><button class="filter" data-filter="Divide & Conquer">Divide & Conquer</button><button class="filter" data-filter="Dynamic Programming">Dynamic Programming</button><button class="filter" data-filter="Greedy">Greedy</button><button class="filter" data-filter="Graph">Graph</button></div><input id="searchAlgorithms" class="search" placeholder="⌕  Search algorithms..." /></div>
+      <div class="algorithm-grid" id="algorithmGrid"></div>
+    </section>
+
+    <section class="section explorer-section" id="explorer">
+      <div class="section-heading"><div><div class="section-kicker">PART 03 · INDIVIDUAL EXPLORER</div><h2 id="explorerTitle">Choose an algorithm to explore</h2><p id="explorerSubtitle">Select any algorithm card above to view its learning notes and demo.</p></div><span class="section-number">03 / 03</span></div>
+      <div class="explorer-layout">
+        <div class="panel explorer-info"><span class="tag" id="explorerCategory">LEARNING MODULE</span><h3 id="explorerHeading">Your algorithm workspace</h3><p id="explorerDescription">Each module explains the core idea, a practical use, and its complexity.</p><div class="complexity-row"><div><small>TIME</small><b id="explorerTime">—</b></div><div><small>SPACE</small><b id="explorerSpace">—</b></div></div><h4>How it works</h4><ol id="explorerSteps"><li>Choose a topic from the library.</li></ol><h4>Real-world connection</h4><p id="explorerUse">Explore how the technique can be used in computing and everyday systems.</p></div>
+        <div class="panel demo-panel"><div class="panel-title"><div><b>Try a mini demonstration</b><small id="demoHint">Choose a module to load its interactive example.</small></div></div><div id="demoArea" class="demo-area"><p class="demo-placeholder">Your interactive example will appear here.</p></div><div id="demoOutput" class="demo-output" aria-live="polite"></div></div>
+      </div>
+    </section>
+
+   
+
+  <footer><a class="brand footer-brand" href="#"><span class="brand-mark">D</span><span>DAA<small>ALGORITHM EXPLORER</small></span></a><span>Built for learning and algorithm exploration.</span><a href="#overview">Back to top ↑</a></footer>
+  <script src="script.js"></script>
+</body>
+</html>
